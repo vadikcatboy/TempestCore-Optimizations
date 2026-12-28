@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "catalog_version": "1.0.1",
+  "catalog_version": "1.0.2",
   "updated_at": "2026-12-28",
   "packages": [
     {
       "id": "minify-ru-1.0.0",
-      "name": "Minify Russian 1.0.0",
-      "description": "Русская сборка Minify: Misc Optimization, Minify Base Attacks и Minify Spells & Items. Split VPK bundle.",
-      "version": "1.0.0",
+      "name": "Высокая оптимизация",
+      "description": "Единый пакет оптимизаций Dota 2: Remove River, Remove Spray, Dark Terrain, Simple Minify Shader, Remove Weather Effect и Remove Foliage. Split VPK bundle.",
+      "version": "2.0.0",
       "language": "russian",
       "min_build_id": 7052,
       "max_build_id": 7052,
@@ -15,15 +15,15 @@
       "parts": [
         {
           "file_name": "pak66_dir.vpk",
-          "url": "https://github.com/vadikcatboy/TempestCore-Optimizations/releases/download/minify-ru-1.0.0/pak66_dir.vpk",
-          "size": 376608,
-          "sha256": "66403739A647263D1CFD7BF317AA791B2ACDA587E51E45A514CBCC57DD508B0F"
+          "url": "https://github.com/vadikcatboy/TempestCore-Optimizations/releases/download/high-optimization/pak66_dir.vpk",
+          "size": 430328,
+          "sha256": "7F6360ADCA7A8A5DCC8F46E80274F398EAB594AA13488870432C086B6D34F298"
         },
         {
           "file_name": "pak66_000.vpk",
-          "url": "https://github.com/vadikcatboy/TempestCore-Optimizations/releases/download/minify-ru-1.0.0/pak66_000.vpk",
-          "size": 3084838,
-          "sha256": "3CA6EE94161E1D5A9B63B19BDCBAA7D6B44A1D801A4000D0F224F269B1A8A34E"
+          "url": "https://github.com/vadikcatboy/TempestCore-Optimizations/releases/download/high-optimization/pak66_000.vpk",
+          "size": 39539539,
+          "sha256": "FCE4F4B853FF67818E10F9FBF5F73E52E9E38A3E3DEE2591CC9EE8910E9A4B7C"
         }
       ]
     }
