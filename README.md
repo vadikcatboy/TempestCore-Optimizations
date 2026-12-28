@@ -25,7 +25,7 @@ A package record contains:
 - `source` — `minify`.
 - `parts` — one or more VPK files that form one Minify archive.
 
-Each part has `file_name`, an HTTPS GitHub Release `url`, exact byte `size`, and SHA-256 `sha256`. The current TempestCore implementation limits each part to 2 GiB and the complete bundle to 3 GiB; publishers must enforce the aggregate limit as well as the schema.
+Each part has `file_name`, an HTTPS GitHub Release `url` in the form `https://github.com/vadikcatboy/TempestCore-Optimizations/releases/download/<tag>/<file>`, exact byte `size`, and SHA-256 `sha256`. The current TempestCore implementation limits each part to 2 GiB and the complete bundle to 3 GiB; publishers must enforce the aggregate limit as well as the schema.
 
 ## VPK part rules
 
