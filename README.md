@@ -1,28 +1,64 @@
 # TempestCore Optimizations
 
-Public catalog of optimization packages for the TempestCore Windows application.
+Public catalog of Minify-generated optimization bundles for TempestCore.
 
-## Structure
+## Files
 
-- `manifest.json` — catalog index downloaded by TempestCore.
-- `packages/` — optimization package files (VPK archives and related assets).
+- `manifest.json` — catalog index fetched by TempestCore.
+- `manifest.schema.json` — JSON Schema for the catalog and package records.
+- `packages/` — documentation and small text assets. Publish VPK binaries as GitHub Release assets, not Git blobs.
 
 ## Manifest format
 
-The catalog manifest uses JSON and currently has this top-level structure:
+The top-level manifest remains schema version 1:
 
-- `schema_version` — manifest schema version.
+- `schema_version` — currently `1`.
 - `catalog_version` — catalog release version.
-- `updated_at` — date of the latest catalog update (YYYY-MM-DD).
-- `packages` — array of available optimization packages.
+- `updated_at` — date in YYYY-MM-DD format.
+- `packages` — array of package records.
 
-Each package entry will include a stable ID, display name, description, package version, file URL, file size, checksum, supported Dota 2 build range, and installation metadata.
+A package record contains:
+
+- `id`, `name`, `description`, `version`.
+- `language` — the Dota 2 mounted voice-language folder suffix (for example `russian`).
+- `min_build_id`, `max_build_id` — inclusive compatible Dota 2 Build ID range.
+- `source` — `minify`.
+- `parts` — one or more VPK files that form one Minify archive.
+
+Each part has `file_name`, HTTPS `url`, exact byte `size`, and SHA-256 `sha256`.
+
+## VPK part rules
+
+Minify may emit either a single-file VPK or a split VPK. A split archive is one indivisible set:
+
+- The directory file is named `pak66_dir.vpk`.
+- Data volumes are named `pak66_000.vpk`, `pak66_001.vpk`, and so on.
+- Every part in a package must use the same pak number.
+- A split archive must include the directory file and every volume, with no gaps or duplicate names.
+- Part order in the manifest is directory file first, then volumes in ascending numeric order.
+- TempestCore must download and verify every part before changing the game folder, then install or roll back the entire set in one transaction.
+- Never include `pak64_dir.vpk`: that is reserved for TempestCore itself.
+
+The catalog schema permits Minify's reserved slots `pak65` through `pak67` only. It does not permit the app's own pak64 or ordinary mod slots.
 
 ## Safety and compatibility
 
-Packages must be reviewed before publication. TempestCore should verify downloaded file size and SHA-256 checksum before installation, create a backup of files it replaces, and provide a rollback path.
+Packages must be reviewed before publication. TempestCore must reject malformed names, mixed pak numbers, missing or repeated volumes, non-HTTPS URLs, size mismatches, and SHA-256 mismatches. It must compare the installed Dota Build ID with the inclusive range before installation.
 
-A package must not be advertised as compatible unless its supported Dota 2 build range has been checked.
+Installation targets the mounted language folder detected by Dota's launch options and voice-language settings. Do not infer the target from the Windows UI language. If the mounted folder cannot be determined, installation must stop and explain why.
+
+All writes must use TempestCore's transaction journal. Existing Minify files must be backed up as a set, and rollback must restore the previous set without touching unrelated VPK files.
+
+## Publishing
+
+1. Build the optimization in Minify.
+2. Confirm it launches in the matching Dota build and language.
+3. Upload every VPK part to one GitHub Release.
+4. Calculate SHA-256 and exact byte size for each asset.
+5. Add one package record to `manifest.json` with all parts.
+6. Validate the manifest against `manifest.schema.json` and review the part-set rules above.
+
+Do not publish an untested package or claim a Build ID range that has not been checked.
 
 ## License
 
