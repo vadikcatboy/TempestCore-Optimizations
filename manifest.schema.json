@@ -53,7 +53,7 @@
         "url": {
           "type": "string",
           "format": "uri",
-          "pattern": "^https://github\\.com/"
+          "pattern": "^https://github\\.com/vadikcatboy/TempestCore-Optimizations/releases/download/[^/]+/"
         },
         "size": {
           "type": "integer",
