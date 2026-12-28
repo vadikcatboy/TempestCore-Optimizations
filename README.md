@@ -29,7 +29,7 @@ Each part has `file_name`, HTTPS `url`, exact byte `size`, and SHA-256 `sha256`.
 
 ## VPK part rules
 
-Minify may emit either a single-file VPK or a split VPK. A split archive is one indivisible set:
+Minify may emit a single-file VPK with embedded data (`pak66_dir.vpk` and no external volumes) or a split VPK. A split archive is one indivisible set:
 
 - The directory file is named `pak66_dir.vpk`.
 - Data volumes are named `pak66_000.vpk`, `pak66_001.vpk`, and so on.
