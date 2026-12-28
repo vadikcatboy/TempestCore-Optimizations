@@ -21,7 +21,7 @@ A package record contains:
 
 - `id`, `name`, `description`, `version`.
 - `language` — the Dota 2 mounted voice-language folder suffix (for example `russian`).
-- `min_build_id`, `max_build_id` — inclusive compatible Dota 2 Build ID range.
+- `min_build_id`, `max_build_id` — inclusive compatible Dota 2 client-build range. These values are read from `ClientVersion` in `game/dota/steam.inf` (not Steam's separate `appmanifest_570.acf` `buildid`).
 - `source` — `minify`.
 - `parts` — one or more VPK files that form one Minify archive.
 
