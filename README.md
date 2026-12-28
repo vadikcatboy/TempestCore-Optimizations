@@ -47,7 +47,7 @@ Packages must be reviewed before publication. TempestCore must reject malformed 
 
 Installation targets the mounted language folder detected by Dota's launch options and voice-language settings. Do not infer the target from the Windows UI language. If the mounted folder cannot be determined, installation must stop and explain why.
 
-All writes must use TempestCore's transaction journal. Existing Minify files must be backed up as a set, and rollback must restore the previous set without touching unrelated VPK files.
+All writes must use TempestCore's transaction journal. Existing Minify files must be backed up as a set, and rollback must restore the previous set without touching unrelated VPK files. The current TempestCore UI manages one optimization bundle at a time; remove the installed bundle before choosing another.
 
 ## Publishing
 
