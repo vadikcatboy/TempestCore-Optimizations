@@ -131,10 +131,12 @@
           ]
         },
         "min_build_id": {
+          "description": "Inclusive minimum Dota client build, read from ClientVersion in game/dota/steam.inf.",
           "type": "integer",
           "minimum": 1
         },
         "max_build_id": {
+          "description": "Inclusive maximum Dota client build, read from ClientVersion in game/dota/steam.inf.",
           "type": "integer",
           "minimum": 1
         },
