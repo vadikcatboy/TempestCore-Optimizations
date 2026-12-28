@@ -25,7 +25,7 @@ A package record contains:
 - `source` — `minify`.
 - `parts` — one or more VPK files that form one Minify archive.
 
-Each part has `file_name`, HTTPS `url`, exact byte `size`, and SHA-256 `sha256`.
+Each part has `file_name`, HTTPS `url`, exact byte `size`, and SHA-256 `sha256`. The current TempestCore implementation limits each part to 2 GiB and the complete bundle to 4 GiB; publishers must enforce the aggregate limit as well as the schema.
 
 ## VPK part rules
 
@@ -43,7 +43,7 @@ The catalog schema permits Minify's reserved slots `pak65` through `pak67` only.
 
 ## Safety and compatibility
 
-Packages must be reviewed before publication. TempestCore must reject malformed names, mixed pak numbers, missing or repeated volumes, non-HTTPS URLs, size mismatches, and SHA-256 mismatches. It must compare the installed Dota Build ID with the inclusive range before installation.
+Packages must be reviewed before publication. TempestCore must reject malformed names, mixed pak numbers, missing or repeated volumes, non-HTTPS URLs, size mismatches, and SHA-256 mismatches. It must compare `ClientVersion` from `game/dota/steam.inf` with the inclusive range before installation.
 
 Installation targets the mounted language folder detected by Dota's launch options and voice-language settings. Do not infer the target from the Windows UI language. If the mounted folder cannot be determined, installation must stop and explain why.
 
