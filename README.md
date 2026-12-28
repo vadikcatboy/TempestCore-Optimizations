@@ -47,7 +47,7 @@ Packages must be reviewed before publication. TempestCore must reject malformed 
 
 Installation targets the mounted language folder detected by Dota's launch options and voice-language settings. Do not infer the target from the Windows UI language. If the mounted folder cannot be determined, installation must stop and explain why.
 
-VPK bundle writes and restore-state changes must use TempestCore's transaction journal. The existing language-folder helper may create a missing `gameinfo.gi` mount scaffold before the VPK transaction. Existing Minify files must be backed up as a set, and rollback must restore the previous set without touching unrelated VPK files. The current TempestCore UI manages one optimization bundle at a time; remove the installed bundle before choosing another.
+VPK bundle writes and restore-state changes must use TempestCore's transaction journal. The existing language-folder helper may create a missing `gameinfo.gi` mount scaffold before the VPK transaction. Every existing VPK sibling in the selected reserved pak slot must be backed up as a set, including Minify `.off` and `.moff` variants; rollback must restore the previous set without touching other pak slots. The current TempestCore UI manages one optimization bundle at a time; remove the installed bundle before choosing another.
 
 ## Publishing
 
