@@ -9,11 +9,7 @@
     "schema_version": { "const": 1 },
     "catalog_version": { "type": "string", "minLength": 1, "maxLength": 40 },
     "updated_at": { "type": "string", "format": "date" },
-    "packages": {
-      "type": "array",
-      "maxItems": 200,
-      "items": { "$ref": "#/$defs/package" }
-    }
+    "packages": { "type": "array", "maxItems": 200, "items": { "$ref": "#/$defs/package" } }
   },
   "$defs": {
     "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
@@ -23,11 +19,7 @@
       "required": ["file_name", "url", "size", "sha256"],
       "properties": {
         "file_name": { "type": "string", "pattern": "^pak6[5-7]_(dir|[0-9]{3})\\.vpk$" },
-        "url": {
-          "type": "string",
-          "format": "uri",
-          "pattern": "^https://github\\.com/vadikcatboy/TempestCore-Optimizations/releases/download/[^/]+/"
-        },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://github\\.com/vadikcatboy/TempestCore-Optimizations/releases/download/[^/]+/" },
         "size": { "type": "integer", "minimum": 1, "maximum": 2147483648 },
         "sha256": { "$ref": "#/$defs/sha256" }
       }
@@ -37,28 +29,25 @@
       "additionalProperties": false,
       "required": ["id", "name", "description", "version", "language", "min_build_id", "max_build_id", "parts"],
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$" },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$",
+          "not": {
+            "anyOf": [
+              { "pattern": "\\.$" },
+              { "pattern": " $" },
+              { "pattern": "^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\\..*)?$" }
+            ]
+          }
+        },
         "name": { "type": "string", "minLength": 1, "maxLength": 100 },
         "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
         "version": { "type": "string", "minLength": 1, "maxLength": 40 },
         "language": { "type": "string", "enum": ["russian"] },
-        "min_build_id": {
-          "description": "Inclusive minimum Dota client build, read from ClientVersion in game/dota/steam.inf.",
-          "type": "integer",
-          "minimum": 1
-        },
-        "max_build_id": {
-          "description": "Inclusive maximum Dota client build, read from ClientVersion in game/dota/steam.inf.",
-          "type": "integer",
-          "minimum": 1
-        },
+        "min_build_id": { "description": "Inclusive minimum Dota ClientVersion from game/dota/steam.inf.", "type": "integer", "minimum": 1 },
+        "max_build_id": { "description": "Inclusive maximum Dota ClientVersion from game/dota/steam.inf.", "type": "integer", "minimum": 1 },
         "source": { "type": "string", "enum": ["minify"] },
-        "parts": {
-          "type": "array",
-          "minItems": 2,
-          "maxItems": 32,
-          "items": { "$ref": "#/$defs/part" }
-        }
+        "parts": { "type": "array", "minItems": 2, "maxItems": 32, "items": { "$ref": "#/$defs/part" } }
       }
     }
   }
