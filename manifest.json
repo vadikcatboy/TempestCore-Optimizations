@@ -1,6 +1,31 @@
 {
   "schema_version": 1,
-  "catalog_version": "1.0.0",
+  "catalog_version": "1.0.1",
   "updated_at": "2026-12-28",
-  "packages": []
+  "packages": [
+    {
+      "id": "minify-ru-1.0.0",
+      "name": "Minify Russian 1.0.0",
+      "description": "Русская сборка Minify: Misc Optimization, Minify Base Attacks и Minify Spells & Items. Split VPK bundle.",
+      "version": "1.0.0",
+      "language": "russian",
+      "min_build_id": 7052,
+      "max_build_id": 7052,
+      "source": "minify",
+      "parts": [
+        {
+          "file_name": "pak66_dir.vpk",
+          "url": "https://github.com/vadikcatboy/TempestCore-Optimizations/releases/download/minify-ru-1.0.0/pak66_dir.vpk",
+          "size": 376608,
+          "sha256": "66403739A647263D1CFD7BF317AA791B2ACDA587E51E45A514CBCC57DD508B0F"
+        },
+        {
+          "file_name": "pak66_000.vpk",
+          "url": "https://github.com/vadikcatboy/TempestCore-Optimizations/releases/download/minify-ru-1.0.0/pak66_000.vpk",
+          "size": 3084838,
+          "sha256": "3CA6EE94161E1D5A9B63B19BDCBAA7D6B44A1D801A4000D0F224F269B1A8A34E"
+        }
+      ]
+    }
+  ]
 }
